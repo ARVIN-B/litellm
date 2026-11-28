@@ -5,21 +5,15 @@ model_list:
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
   model_info:
     discoverable: true
-- model_name: or-nvidia-nemotron-3-nano-omni-30b-a3b-reasoning:free
-  litellm_params:
-    model: openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
-    api_key: os.environ/ARVIN_OPENROUTER_API_KEY
-  model_info:
-    discoverable: true
-- model_name: or-cohere-north-mini-code:free
-  litellm_params:
-    model: openrouter/cohere/north-mini-code:free
-    api_key: os.environ/ARVIN_OPENROUTER_API_KEY
-  model_info:
-    discoverable: true
 - model_name: or-liquid-lfm-3-1.7b:free
   litellm_params:
     model: openrouter/liquid/lfm-3-1.7b:free
+    api_key: os.environ/ARVIN_OPENROUTER_API_KEY
+  model_info:
+    discoverable: true
+- model_name: or-nvidia-nemotron-3-nano-omni-30b-a3b-reasoning:free
+  litellm_params:
+    model: openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
   model_info:
     discoverable: true
@@ -59,21 +53,9 @@ model_list:
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
   model_info:
     discoverable: true
-- model_name: or-thinkingmachines-inkling-2-small:free
+- model_name: or-baidu-ernie-5.5-flash-preview:free
   litellm_params:
-    model: openrouter/thinkingmachines/inkling-2-small:free
-    api_key: os.environ/ARVIN_OPENROUTER_API_KEY
-  model_info:
-    discoverable: true
-- model_name: or-dots-studio-dots-3-note-preview:free
-  litellm_params:
-    model: openrouter/dots-studio/dots-3-note-preview:free
-    api_key: os.environ/ARVIN_OPENROUTER_API_KEY
-  model_info:
-    discoverable: true
-- model_name: or-inclusionai-ling-3.2-flash:free
-  litellm_params:
-    model: openrouter/inclusionai/ling-3.2-flash:free
+    model: openrouter/baidu/ernie-5.5-flash-preview:free
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
   model_info:
     discoverable: true
@@ -83,9 +65,9 @@ model_list:
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
   model_info:
     discoverable: true
-- model_name: or-baidu-ernie-5.5-flash-preview:free
+- model_name: or-inclusionai-ling-3.2-flash:free
   litellm_params:
-    model: openrouter/baidu/ernie-5.5-flash-preview:free
+    model: openrouter/inclusionai/ling-3.2-flash:free
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
   model_info:
     discoverable: true
@@ -206,9 +188,231 @@ model_list:
     api_key: os.environ/ARVIN_GROQ_API_KEY
   model_info:
     discoverable: false
+- model_name: gemini-2.5-flash
+  litellm_params:
+    model: gemini/gemini-2.5-flash
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-2.5-pro
+  litellm_params:
+    model: gemini/gemini-2.5-pro
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-2.5-flash-preview-tts
+  litellm_params:
+    model: gemini/gemini-2.5-flash-preview-tts
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-2.5-pro-preview-tts
+  litellm_params:
+    model: gemini/gemini-2.5-pro-preview-tts
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-flash-latest
+  litellm_params:
+    model: gemini/gemini-flash-latest
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-flash-lite-latest
+  litellm_params:
+    model: gemini/gemini-flash-lite-latest
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-pro-latest
+  litellm_params:
+    model: gemini/gemini-pro-latest
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-2.5-flash-lite
+  litellm_params:
+    model: gemini/gemini-2.5-flash-lite
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-2.5-flash-image
+  litellm_params:
+    model: gemini/gemini-2.5-flash-image
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-3-flash-preview
+  litellm_params:
+    model: gemini/gemini-3-flash-preview
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-3.1-pro-preview
+  litellm_params:
+    model: gemini/gemini-3.1-pro-preview
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-3.1-pro-preview-customtools
+  litellm_params:
+    model: gemini/gemini-3.1-pro-preview-customtools
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-3.1-flash-lite-preview
+  litellm_params:
+    model: gemini/gemini-3.1-flash-lite-preview
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-3.1-flash-lite
+  litellm_params:
+    model: gemini/gemini-3.1-flash-lite
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-3-pro-image-preview
+  litellm_params:
+    model: gemini/gemini-3-pro-image-preview
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-3-pro-image
+  litellm_params:
+    model: gemini/gemini-3-pro-image
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-3.1-flash-image-preview
+  litellm_params:
+    model: gemini/gemini-3.1-flash-image-preview
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-3.1-flash-image
+  litellm_params:
+    model: gemini/gemini-3.1-flash-image
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-3.1-flash-lite-image
+  litellm_params:
+    model: gemini/gemini-3.1-flash-lite-image
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-nano-banana-2.1
+  litellm_params:
+    model: gemini/gemini-nano-banana-2.1
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-3.5-flash
+  litellm_params:
+    model: gemini/gemini-3.5-flash
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-3.5-flash-lite
+  litellm_params:
+    model: gemini/gemini-3.5-flash-lite
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-omni-flash-preview
+  litellm_params:
+    model: gemini/gemini-omni-flash-preview
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-omni-1.1-flash
+  litellm_params:
+    model: gemini/gemini-omni-1.1-flash
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-omni-1.2-flash
+  litellm_params:
+    model: gemini/gemini-omni-1.2-flash
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-3.5-transcribe
+  litellm_params:
+    model: gemini/gemini-3.5-transcribe
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-3.6-flash
+  litellm_params:
+    model: gemini/gemini-3.6-flash
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-3.7-flash
+  litellm_params:
+    model: gemini/gemini-3.7-flash
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
 - model_name: gemini-3.8-flash
   litellm_params:
     model: gemini/gemini-3.8-flash
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-4-argon
+  litellm_params:
+    model: gemini/gemini-4-argon
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-4-carbon
+  litellm_params:
+    model: gemini/gemini-4-carbon
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-4-hydrogen
+  litellm_params:
+    model: gemini/gemini-4-hydrogen
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-4-neon
+  litellm_params:
+    model: gemini/gemini-4-neon
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-3.1-flash-tts-preview
+  litellm_params:
+    model: gemini/gemini-3.1-flash-tts-preview
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-3.8-flash-tts
+  litellm_params:
+    model: gemini/gemini-3.8-flash-tts
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-3.8-flash-lite-tts
+  litellm_params:
+    model: gemini/gemini-3.8-flash-lite-tts
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-robotics-er-2-preview
+  litellm_params:
+    model: gemini/gemini-robotics-er-2-preview
+    api_key: os.environ/GEMINI_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini-2.5-computer-use-preview-10-2025
+  litellm_params:
+    model: gemini/gemini-2.5-computer-use-preview-10-2025
     api_key: os.environ/GEMINI_API_KEY
   model_info:
     discoverable: true
@@ -220,13 +424,19 @@ model_list:
     discoverable: true
 - model_name: AUTO-Balanced
   litellm_params:
-    model: openrouter/cohere/north-mini-code:free
+    model: openrouter/liquid/lfm-3-1.7b:free
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
   model_info:
     discoverable: true
 - model_name: AUTO-Reasoning
   litellm_params:
-    model: openrouter/thinkingmachines/inkling-2-small:free
+    model: openrouter/nvidia/nemotron-3.5-super-vl:free
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
+  model_info:
+    discoverable: true
+- model_name: gemini_models
+  litellm_params:
+    model: gemini/gemini-2.5-flash
+    api_key: os.environ/GEMINI_API_KEY
   model_info:
     discoverable: true

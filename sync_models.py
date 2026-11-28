@@ -15,6 +15,7 @@ COMPOSE_FILE = BASE_DIR / "docker-compose.yml"
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/models"
 GROQ_URL = "https://api.groq.com/openai/v1/models"
+GEMINI_MODELS_URL = "https://generativelanguage.googleapis.com/v1beta/models"
 load_dotenv(BASE_DIR / ".env")
 
 # Groq's models-list API does not currently expose a reliable modality field.
@@ -62,6 +63,78 @@ def get_json(url, *, headers=None, params=None):
     if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
         raise RuntimeError(f"Unexpected API response from {url}")
     return payload["data"]
+
+
+def fetch_gemini_models(api_key):
+    models = []
+    page_token = None
+    seen = set()
+
+    while True:
+        params = {"pageSize": 1000}
+
+        if page_token:
+            params["pageToken"] = page_token
+
+        response = requests.get(
+            GEMINI_MODELS_URL,
+            headers={"x-goog-api-key": api_key},
+            params=params,
+            timeout=30,
+        )
+        response.raise_for_status()
+
+        payload = response.json()
+
+        if not isinstance(payload, dict):
+            raise RuntimeError("Unexpected Gemini Models API response")
+
+        page_models = payload.get("models")
+
+        if not isinstance(page_models, list):
+            raise RuntimeError("Gemini Models API returned no valid models list")
+
+        for model in page_models:
+            name = model.get("name", "")
+
+            if not name.startswith("models/"):
+                continue
+
+            model_id = name.split("/", 1)[1]
+
+            methods = model.get("supportedGenerationMethods") or []
+
+            if not model_id.startswith("gemini-"):
+                continue
+
+            if "generateContent" not in methods:
+                continue
+
+            if model_id in seen:
+                continue
+
+            seen.add(model_id)
+            models.append(model)
+
+        page_token = payload.get("nextPageToken")
+
+        if not page_token:
+            break
+
+    return models
+
+
+def make_gemini_entry(model):
+    model_id = model["name"].split("/", 1)[1]
+
+    return {
+        "model_name": model_id,
+        "litellm_params": {
+            "model": "gemini/" + model_id,
+            "api_key": "os.environ/GEMINI_API_KEY",
+        },
+        "model_info": {"discoverable": True},
+    }
 
 
 def as_float(value, default=1):
@@ -177,7 +250,8 @@ def write_if_changed(path, content):
 def main():
     openrouter_key = require_env("ARVIN_OPENROUTER_API_KEY")
     groq_key = require_env("ARVIN_GROQ_API_KEY")
-    require_env("GEMINI_API_KEY")
+    # require_env("GEMINI_API_KEY")
+    gemini_key = require_env("GEMINI_API_KEY")
 
     print("Fetching OpenRouter rankings and free text-chat models...")
     # These API sorts provide ordered lists; the model endpoint does not need
@@ -290,7 +364,14 @@ def main():
         make_groq_entry(m, "reasoning", "high") for m in groq_large_first_models
     ]
 
-    gemini_entries = [GEMINI_MODEL]
+    print("Fetching Gemini models dynamically...")
+    gemini_raw = fetch_gemini_models(gemini_key)
+    gemini_entries = [make_gemini_entry(model) for model in gemini_raw]
+
+    if not gemini_entries:
+        raise RuntimeError(
+            "No eligible Gemini models found; existing generated files were kept."
+        )
 
     def alternate_providers(openrouter_entries, groq_entries):
         result = []
@@ -327,6 +408,7 @@ def main():
         "AUTO-Reasoning": alternate_providers(
             or_reasoning_entries, groq_reasoning_entries
         ),
+        "gemini_models": gemini_entries,
     }
 
     raw_entries = (
@@ -400,7 +482,9 @@ def main():
     print("=" * 52)
     print(f"OpenRouter free chat models: {len(or_models)}")
     print(f"Groq active chat candidates: {len(groq_models)}")
-    print(f"Gemini models: 1 (currently fixed to gemini-3.8-flash)")
+
+    # MARK: Gemini is currently fixed to a single model; this may change in the future.
+    print(f"Gemini models: {len(gemini_entries)} (dynamically discovered)")
     print(f"Raw models: {len(raw_entries)}")
     print(f"AUTO groups: {len(auto_entries)}")
     print("=" * 52)
