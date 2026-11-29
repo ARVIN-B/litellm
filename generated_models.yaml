@@ -1,25 +1,7 @@
 model_list:
-- model_name: or-nvidia-nemotron-3.5-lightning:free
-  litellm_params:
-    model: openrouter/nvidia/nemotron-3.5-lightning:free
-    api_key: os.environ/ARVIN_OPENROUTER_API_KEY
-  model_info:
-    discoverable: true
 - model_name: or-liquid-lfm-3-1.7b:free
   litellm_params:
     model: openrouter/liquid/lfm-3-1.7b:free
-    api_key: os.environ/ARVIN_OPENROUTER_API_KEY
-  model_info:
-    discoverable: true
-- model_name: or-nvidia-nemotron-3-nano-omni-30b-a3b-reasoning:free
-  litellm_params:
-    model: openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
-    api_key: os.environ/ARVIN_OPENROUTER_API_KEY
-  model_info:
-    discoverable: true
-- model_name: or-recursive-flint-v1.0:free
-  litellm_params:
-    model: openrouter/recursive/flint-v1.0:free
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
   model_info:
     discoverable: true
@@ -29,9 +11,27 @@ model_list:
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
   model_info:
     discoverable: true
+- model_name: or-nvidia-nemotron-3.5-lightning:free
+  litellm_params:
+    model: openrouter/nvidia/nemotron-3.5-lightning:free
+    api_key: os.environ/ARVIN_OPENROUTER_API_KEY
+  model_info:
+    discoverable: true
+- model_name: or-nvidia-nemotron-3-nano-omni-30b-a3b-reasoning:free
+  litellm_params:
+    model: openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+    api_key: os.environ/ARVIN_OPENROUTER_API_KEY
+  model_info:
+    discoverable: true
 - model_name: or-google-gemma-4-26b-a4b-it:free
   litellm_params:
     model: openrouter/google/gemma-4-26b-a4b-it:free
+    api_key: os.environ/ARVIN_OPENROUTER_API_KEY
+  model_info:
+    discoverable: true
+- model_name: or-recursive-flint-v1.0:free
+  litellm_params:
+    model: openrouter/recursive/flint-v1.0:free
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
   model_info:
     discoverable: true
@@ -62,12 +62,6 @@ model_list:
 - model_name: or-google-lyria-3-clip-preview
   litellm_params:
     model: openrouter/google/lyria-3-clip-preview
-    api_key: os.environ/ARVIN_OPENROUTER_API_KEY
-  model_info:
-    discoverable: true
-- model_name: or-inclusionai-ling-3.2-flash:free
-  litellm_params:
-    model: openrouter/inclusionai/ling-3.2-flash:free
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
   model_info:
     discoverable: true
@@ -416,9 +410,21 @@ model_list:
     api_key: os.environ/GEMINI_API_KEY
   model_info:
     discoverable: true
+- model_name: chatgpt-gpt-6.1-sol
+  litellm_params:
+    model: chatgpt/gpt-6.1-sol
+  model_info:
+    discoverable: true
+    mode: responses
+- model_name: chatgpt-gpt-6-luna
+  litellm_params:
+    model: chatgpt/gpt-6-luna
+  model_info:
+    discoverable: true
+    mode: responses
 - model_name: AUTO-Fast
   litellm_params:
-    model: openrouter/nvidia/nemotron-3.5-lightning:free
+    model: openrouter/liquid/lfm-3-1.7b:free
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
   model_info:
     discoverable: true

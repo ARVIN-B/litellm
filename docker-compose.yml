@@ -10,11 +10,14 @@ services:
 
     ports:
       - "100.99.149.108:4000:4000"
+    environment:
+      CHATGPT_TOKEN_DIR: /app/chatgpt-auth
 
     volumes:
       - ./config.yaml:/app/config.yaml:ro
       - ./generated_models.yaml:/app/generated_models.yaml:ro
       - ./generated_router.yaml:/app/generated_router.yaml:ro
+      - ./chatgpt-auth:/app/chatgpt-auth
 
     command:
       - "--config"

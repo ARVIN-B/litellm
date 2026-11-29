@@ -2,20 +2,19 @@ router_settings:
   fallbacks:
   - AUTO-Fast:
     - groq-openai-gpt-oss-20b-fast
-    - or-liquid-lfm-3-1.7b:free
-    - groq-qwen-qwen3.8-27b-fast
-    - or-nvidia-nemotron-3-nano-omni-30b-a3b-reasoning:free
-    - groq-openai-gpt-oss-120b-fast
-    - or-recursive-flint-v1.0:free
-    - groq-allam-2-7b-fast
     - or-particle-ai-particle-1:free
+    - groq-qwen-qwen3.8-27b-fast
+    - or-nvidia-nemotron-3.5-lightning:free
+    - groq-openai-gpt-oss-120b-fast
+    - or-nvidia-nemotron-3-nano-omni-30b-a3b-reasoning:free
+    - groq-allam-2-7b-fast
     - or-google-gemma-4-26b-a4b-it:free
+    - or-recursive-flint-v1.0:free
     - or-google-gemma-4-31b-it:free
     - or-nvidia-nemotron-3.5-super-vl:free
     - or-nvidia-nemotron-3-ultra-550b-a55b:free
     - or-baidu-ernie-5.5-flash-preview:free
     - or-google-lyria-3-clip-preview
-    - or-inclusionai-ling-3.2-flash:free
     - or-google-lyria-3-pro-preview
     - or-openrouter-free
   - AUTO-Balanced:
@@ -27,13 +26,12 @@ router_settings:
     - or-baidu-ernie-5.5-flash-preview:free
     - groq-allam-2-7b-balanced
     - or-nvidia-nemotron-3-ultra-550b-a55b:free
+    - or-google-gemma-4-26b-a4b-it:free
     - or-google-gemma-4-31b-it:free
     - or-nvidia-nemotron-3-nano-omni-30b-a3b-reasoning:free
     - or-particle-ai-particle-1:free
-    - or-google-gemma-4-26b-a4b-it:free
-    - or-google-lyria-3-clip-preview
     - or-google-lyria-3-pro-preview
-    - or-inclusionai-ling-3.2-flash:free
+    - or-google-lyria-3-clip-preview
     - or-recursive-flint-v1.0:free
     - or-openrouter-free
   - AUTO-Reasoning:
@@ -45,9 +43,8 @@ router_settings:
     - or-nvidia-nemotron-3.5-lightning:free
     - groq-allam-2-7b-reasoning
     - or-google-gemma-4-31b-it:free
-    - or-baidu-ernie-5.5-flash-preview:free
     - or-google-gemma-4-26b-a4b-it:free
-    - or-inclusionai-ling-3.2-flash:free
+    - or-baidu-ernie-5.5-flash-preview:free
     - or-nvidia-nemotron-3-nano-omni-30b-a3b-reasoning:free
     - or-particle-ai-particle-1:free
     - or-recursive-flint-v1.0:free

@@ -48,6 +48,11 @@ GEMINI_MODEL = {
     "model_info": {"discoverable": True},
 }
 
+CHATGPT_MODELS = (
+    "gpt-6.1-sol",
+    "gpt-6-luna",
+)
+
 
 def require_env(name):
     value = os.getenv(name)
@@ -206,6 +211,19 @@ def make_groq_entry(model, category=None, reasoning_effort=None):
         "litellm_params": params,
         # "model_info": {"discoverable": True},
         "model_info": {"discoverable": not bool(category)},
+    }
+
+
+def make_chatgpt_entry(model_id):
+    return {
+        "model_name": f"chatgpt-{model_id}",
+        "litellm_params": {
+            "model": f"chatgpt/{model_id}",
+        },
+        "model_info": {
+            "discoverable": True,
+            "mode": "responses",
+        },
     }
 
 
@@ -368,6 +386,8 @@ def main():
     gemini_raw = fetch_gemini_models(gemini_key)
     gemini_entries = [make_gemini_entry(model) for model in gemini_raw]
 
+    chatgpt_entries = [make_chatgpt_entry(model) for model in CHATGPT_MODELS]
+
     if not gemini_entries:
         raise RuntimeError(
             "No eligible Gemini models found; existing generated files were kept."
@@ -387,19 +407,6 @@ def main():
 
         return dedupe(result)
 
-    # AUTO aliases remain stable; their primary deployment and fallback chain
-    # are rebuilt from current provider metadata on every script run.
-    # category_candidates = {
-    #     "AUTO-Fast": dedupe(groq_fast_entries + or_latency_entries + gemini_entries),
-    #     "AUTO-Balanced": dedupe(groq_balanced_entries + or_balanced_entries + gemini_entries),
-    #     "AUTO-Reasoning": dedupe(groq_reasoning_entries + or_reasoning_entries + or_intelligence_entries + gemini_entries),
-    # }
-
-    # AUTO aliases:
-    # First/default: OpenRouter
-    # Second: Groq
-    # Remaining: alternate OpenRouter and Groq
-
     category_candidates = {
         "AUTO-Fast": alternate_providers(or_latency_entries, groq_fast_entries),
         "AUTO-Balanced": alternate_providers(
@@ -418,6 +425,7 @@ def main():
         + groq_balanced_entries
         + groq_reasoning_entries
         + gemini_entries
+        + chatgpt_entries
     )
 
     aliases = [e["model_name"] for e in raw_entries]
