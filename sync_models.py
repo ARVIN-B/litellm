@@ -142,14 +142,14 @@ def make_gemini_entry(model):
     }
 
 
-def test_gemini_model(model_id, api_key, attempts=3):
+def test_gemini_model(model_id, api_key):
     """
-    Returns:
-      True  - model accepted a real generateContent request.
-      False - model is definitively unavailable for this API key (404/403).
-    Raises RuntimeError for inconclusive failures so a transient problem
-    can never silently remove a model from the generated configuration.
+    Returns True only if the model passes the API test.
+    All failures exclude the model.
+    Only HTTP 5xx errors get one retry.
     """
+    import time
+
     url = (
         f"https://generativelanguage.googleapis.com/v1beta/models/"
         f"{model_id}:generateContent"
@@ -159,14 +159,13 @@ def test_gemini_model(model_id, api_key, attempts=3):
         "contents": [{"parts": [{"text": "Reply with OK"}]}],
         "generationConfig": {"maxOutputTokens": 8},
     }
+
     headers = {
         "x-goog-api-key": api_key,
         "Content-Type": "application/json",
     }
 
-    last_error = None
-
-    for attempt in range(1, attempts + 1):
+    for attempt in range(2):
         try:
             response = requests.post(
                 url,
@@ -179,71 +178,36 @@ def test_gemini_model(model_id, api_key, attempts=3):
                 print(f"[PASS] {model_id}")
                 return True
 
-            if response.status_code == 404:
-                print(f"[UNAVAILABLE] {model_id}: 404 - {response.text}")
-                return False
-
-            if response.status_code == 403:
-                print(f"[NO ACCESS] {model_id}: 403 - {response.text}")
-                return False
-
-            if response.status_code == 400:
-                raise RuntimeError(
-                    f"Gemini returned 400 for {model_id}; this is not enough "
-                    f"evidence to classify the model as unavailable. "
-                    f"Response: {response.text}"
-                )
-
-            if response.status_code == 429 or response.status_code >= 500:
-                last_error = (
-                    f"HTTP {response.status_code}: {response.text}"
-                )
-                if attempt < attempts:
-                    wait_seconds = 2 ** attempt
-                    print(
-                        f"[RETRY {attempt}/{attempts}] {model_id}: "
-                        f"{last_error}; waiting {wait_seconds}s"
-                    )
-                    import time
-                    time.sleep(wait_seconds)
-                    continue
-
-                raise RuntimeError(
-                    f"Gemini test remained inconclusive for {model_id} "
-                    f"after {attempts} attempts: {last_error}"
-                )
-
-            raise RuntimeError(
-                f"Unexpected Gemini response for {model_id}: "
-                f"HTTP {response.status_code} - {response.text}"
-            )
-
-        except requests.exceptions.RequestException as exc:
-            last_error = str(exc)
-            if attempt < attempts:
-                wait_seconds = 2 ** attempt
+            # Only 5xx errors get one retry.
+            if 500 <= response.status_code <= 599 and attempt == 0:
                 print(
-                    f"[RETRY {attempt}/{attempts}] {model_id}: "
-                    f"{last_error}; waiting {wait_seconds}s"
+                    f"[RETRY 1/1] {model_id}: "
+                    f"HTTP {response.status_code}; waiting 2s"
                 )
-                import time
-                time.sleep(wait_seconds)
+                time.sleep(2)
                 continue
 
-            raise RuntimeError(
-                f"Gemini test remained inconclusive for {model_id} "
-                f"after {attempts} attempts: {last_error}"
-            ) from exc
+            print(
+                f"[FAILED] {model_id}: "
+                f"HTTP {response.status_code} - {response.text}"
+            )
+            return False
 
-    raise RuntimeError(
-        f"Gemini test could not determine availability for {model_id}: "
-        f"{last_error}"
-    )
+        except requests.exceptions.RequestException as exc:
+            print(f"[FAILED] {model_id}: {exc}")
+            return False
+
+        except Exception as exc:
+            print(f"[FAILED] {model_id}: Unexpected error: {exc}")
+            return False
+
+    print(f"[FAILED] {model_id}: HTTP 5xx after retry")
+    return False
 
 
 def filter_gemini_models_by_test(models, api_key):
     eligible = []
-    unavailable = []
+    failed = []
     skipped = []
 
     for model in models:
@@ -257,17 +221,13 @@ def filter_gemini_models_by_test(models, api_key):
         if test_gemini_model(model_id, api_key):
             eligible.append(model)
         else:
-            unavailable.append(model_id)
-
-    if not eligible:
-        raise RuntimeError(
-            "No Gemini models passed the API test. "
-            "Existing generated files must not be replaced."
-        )
+            failed.append(model_id)
 
     print(
-        f"Gemini test results: {len(eligible)} passed, "
-        f"{len(unavailable)} unavailable, {len(skipped)} skipped."
+        f"Gemini test results: "
+        f"{len(eligible)} passed, "
+        f"{len(failed)} failed, "
+        f"{len(skipped)} skipped."
     )
 
     return eligible
@@ -530,10 +490,10 @@ def main():
 
     chatgpt_entries = [make_chatgpt_entry(model) for model in CHATGPT_MODELS]
 
-    if not gemini_entries:
-        raise RuntimeError(
-            "No eligible Gemini models found; existing generated files were kept."
-        )
+    # if not gemini_entries:
+    #     raise RuntimeError(
+    #         "No eligible Gemini models found; existing generated files were kept."
+    #     )
 
     def alternate_providers(openrouter_entries, groq_entries):
         result = []
@@ -557,8 +517,11 @@ def main():
         "AUTO-Reasoning": alternate_providers(
             or_reasoning_entries, groq_reasoning_entries
         ),
-        "gemini_models": gemini_entries,
+        # "gemini_models": gemini_entries,
     }
+
+    if gemini_entries:
+        category_candidates["gemini_models"] = gemini_entries
 
     raw_entries = (
         [make_openrouter_entry(m) for m in or_models]
