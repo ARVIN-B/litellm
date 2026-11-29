@@ -142,70 +142,122 @@ def make_gemini_entry(model):
     }
 
 
-def test_gemini_model(model_id, api_key):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent"
+def test_gemini_model(model_id, api_key, attempts=3):
+    """
+    Returns:
+      True  - model accepted a real generateContent request.
+      False - model is definitively unavailable for this API key (404/403).
+    Raises RuntimeError for inconclusive failures so a transient problem
+    can never silently remove a model from the generated configuration.
+    """
+    url = (
+        f"https://generativelanguage.googleapis.com/v1beta/models/"
+        f"{model_id}:generateContent"
+    )
 
     payload = {
         "contents": [{"parts": [{"text": "Reply with OK"}]}],
-        "generationConfig": {"maxOutputTokens": 1},
+        "generationConfig": {"maxOutputTokens": 8},
+    }
+    headers = {
+        "x-goog-api-key": api_key,
+        "Content-Type": "application/json",
     }
 
-    try:
-        response = requests.post(
-            url,
-            headers={
-                "x-goog-api-key": api_key,
-                "Content-Type": "application/json",
-            },
-            json=payload,
-            timeout=20,
-        )
+    last_error = None
 
-        if response.status_code == 200:
-            print(f"[PASS] {model_id}")
-            return True
-
-        if response.status_code in (400, 403, 404):
-            print(f"[FAIL] {model_id}: " f"{response.status_code} - {response.text}")
-            return False
-
-        if response.status_code == 429:
-            print(f"[STOP] {model_id}: {response.status_code} - {response.text}")
-            raise RuntimeError(
-                "Gemini quota/rate limit encountered. "
-                "Aborting model testing to avoid misleading results."
+    for attempt in range(1, attempts + 1):
+        try:
+            response = requests.post(
+                url,
+                headers=headers,
+                json=payload,
+                timeout=(10, 45),
             )
 
-        if response.status_code >= 500:
+            if response.status_code == 200:
+                print(f"[PASS] {model_id}")
+                return True
+
+            if response.status_code == 404:
+                print(f"[UNAVAILABLE] {model_id}: 404 - {response.text}")
+                return False
+
+            if response.status_code == 403:
+                print(f"[NO ACCESS] {model_id}: 403 - {response.text}")
+                return False
+
+            if response.status_code == 400:
+                raise RuntimeError(
+                    f"Gemini returned 400 for {model_id}; this is not enough "
+                    f"evidence to classify the model as unavailable. "
+                    f"Response: {response.text}"
+                )
+
+            if response.status_code == 429 or response.status_code >= 500:
+                last_error = (
+                    f"HTTP {response.status_code}: {response.text}"
+                )
+                if attempt < attempts:
+                    wait_seconds = 2 ** attempt
+                    print(
+                        f"[RETRY {attempt}/{attempts}] {model_id}: "
+                        f"{last_error}; waiting {wait_seconds}s"
+                    )
+                    import time
+                    time.sleep(wait_seconds)
+                    continue
+
+                raise RuntimeError(
+                    f"Gemini test remained inconclusive for {model_id} "
+                    f"after {attempts} attempts: {last_error}"
+                )
+
             raise RuntimeError(
-                f"Gemini server error while testing {model_id}: "
-                f"{response.status_code}"
+                f"Unexpected Gemini response for {model_id}: "
+                f"HTTP {response.status_code} - {response.text}"
             )
 
-        print(f"[FAIL] {model_id}: {response.status_code}")
-        return False
+        except requests.exceptions.RequestException as exc:
+            last_error = str(exc)
+            if attempt < attempts:
+                wait_seconds = 2 ** attempt
+                print(
+                    f"[RETRY {attempt}/{attempts}] {model_id}: "
+                    f"{last_error}; waiting {wait_seconds}s"
+                )
+                import time
+                time.sleep(wait_seconds)
+                continue
 
-    except requests.exceptions.Timeout:
-        raise RuntimeError(f"Timeout while testing Gemini model {model_id}")
+            raise RuntimeError(
+                f"Gemini test remained inconclusive for {model_id} "
+                f"after {attempts} attempts: {last_error}"
+            ) from exc
 
-    except requests.exceptions.RequestException as exc:
-        raise RuntimeError(
-            f"Request failure while testing Gemini model {model_id}: {exc}"
-        )
+    raise RuntimeError(
+        f"Gemini test could not determine availability for {model_id}: "
+        f"{last_error}"
+    )
 
 
 def filter_gemini_models_by_test(models, api_key):
     eligible = []
+    unavailable = []
+    skipped = []
 
     for model in models:
         model_id = model["name"].split("/", 1)[1]
 
         if "tts" in model_id.lower():
             print(f"[SKIP] {model_id}: TTS model")
+            skipped.append(model_id)
             continue
 
         if test_gemini_model(model_id, api_key):
             eligible.append(model)
+        else:
+            unavailable.append(model_id)
 
     if not eligible:
         raise RuntimeError(
@@ -213,7 +265,10 @@ def filter_gemini_models_by_test(models, api_key):
             "Existing generated files must not be replaced."
         )
 
-    print(f"Gemini test results: " f"{len(eligible)}/{len(models)} models passed.")
+    print(
+        f"Gemini test results: {len(eligible)} passed, "
+        f"{len(unavailable)} unavailable, {len(skipped)} skipped."
+    )
 
     return eligible
 
