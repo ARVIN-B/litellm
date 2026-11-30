@@ -129,6 +129,36 @@ def fetch_gemini_models(api_key):
     return models
 
 
+def get_gemini_version(model):
+    model_id = model["name"].split("/", 1)[1]
+
+    match = re.match(r"^gemini-(\d+(?:\.\d+)*)(?:-|$)", model_id)
+
+    if not match:
+        return ()
+
+    return tuple(int(part) for part in match.group(1).split("."))
+
+
+def sort_gemini_models(models):
+    excluded = ("transcribe", "robotics", "tts")
+
+    eligible = [
+        model
+        for model in models
+        if not any(
+            term in model["name"].lower()
+            for term in excluded
+        )
+    ]
+
+    return sorted(
+        eligible,
+        key=get_gemini_version,
+        reverse=True,
+    )
+
+
 def make_gemini_entry(model):
     model_id = model["name"].split("/", 1)[1]
 
@@ -475,9 +505,6 @@ def main():
 
     print("Fetching Gemini models dynamically...")
 
-    # gemini_raw = fetch_gemini_models(gemini_key)
-    # gemini_entries = [make_gemini_entry(model) for model in gemini_raw]
-
     gemini_raw = fetch_gemini_models(gemini_key)
 
     print("Testing Gemini models against the API...")
@@ -485,6 +512,8 @@ def main():
         gemini_raw,
         gemini_key,
     )
+    
+    gemini_raw = sort_gemini_models(gemini_raw)
 
     gemini_entries = [make_gemini_entry(model) for model in gemini_raw]
 
