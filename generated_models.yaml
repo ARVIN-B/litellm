@@ -35,15 +35,15 @@ model_list:
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
   model_info:
     discoverable: true
-- model_name: or-nvidia-nemotron-3.5-super-vl:free
-  litellm_params:
-    model: openrouter/nvidia/nemotron-3.5-super-vl:free
-    api_key: os.environ/ARVIN_OPENROUTER_API_KEY
-  model_info:
-    discoverable: true
 - model_name: or-google-gemma-4-31b-it:free
   litellm_params:
     model: openrouter/google/gemma-4-31b-it:free
+    api_key: os.environ/ARVIN_OPENROUTER_API_KEY
+  model_info:
+    discoverable: true
+- model_name: or-nvidia-nemotron-3.5-super-vl:free
+  litellm_params:
+    model: openrouter/nvidia/nemotron-3.5-super-vl:free
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
   model_info:
     discoverable: true
@@ -182,12 +182,6 @@ model_list:
     api_key: os.environ/ARVIN_GROQ_API_KEY
   model_info:
     discoverable: false
-- model_name: gemini-4-hydrogen
-  litellm_params:
-    model: gemini/gemini-4-hydrogen
-    api_key: os.environ/GEMINI_API_KEY
-  model_info:
-    discoverable: true
 - model_name: gemini-3.6-flash
   litellm_params:
     model: gemini/gemini-3.6-flash
@@ -310,6 +304,14 @@ model_list:
     mode: responses
     display_name: Codex Auto Review
     max_input_tokens: 272000
+- model_name: chatgpt_pro
+  litellm_params:
+    model: chatgpt/gpt-6-luna
+  model_info:
+    discoverable: true
+    mode: responses
+    display_name: GPT-6-Luna
+    max_input_tokens: 272000
 - model_name: AUTO-Fast
   litellm_params:
     model: openrouter/liquid/lfm-3-1.7b:free
@@ -336,7 +338,7 @@ model_list:
     cooldown_time: 60
 - model_name: gemini_models
   litellm_params:
-    model: gemini/gemini-4-hydrogen
+    model: gemini/gemini-3.6-flash
     api_key: os.environ/GEMINI_API_KEY
   model_info:
     discoverable: true

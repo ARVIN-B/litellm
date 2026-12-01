@@ -595,6 +595,48 @@ def main():
         for model in chatgpt_raw
     ]
 
+
+
+
+
+
+
+
+
+
+
+
+    chatgpt_models_by_name = {
+        entry["model_name"]: entry
+        for entry in chatgpt_entries
+    }
+
+    if len(GPT_PRO_MODELS) != 1:
+        raise RuntimeError("GPT_PRO_MODELS must contain exactly one model.")
+
+    selected_pro_model = next(iter(GPT_PRO_MODELS))
+
+    if selected_pro_model not in chatgpt_models_by_name:
+        raise RuntimeError(
+            f"GPT Pro model '{selected_pro_model}' is not available in ChatGPT catalog."
+        )
+
+    selected_entry = chatgpt_models_by_name[selected_pro_model]
+
+    chatgpt_pro_entry = {
+        "model_name": "chatgpt_pro",
+        "litellm_params": dict(selected_entry["litellm_params"]),
+        "model_info": dict(selected_entry.get("model_info", {})),
+    }
+
+
+
+
+
+
+
+
+
     print(f"ChatGPT models discovered: {len(chatgpt_entries)}")
     for entry in chatgpt_entries:
         print(f"  [GPT] {entry['model_name']}")
@@ -636,6 +678,7 @@ def main():
         + groq_reasoning_entries
         + gemini_entries
         + chatgpt_entries
+        + [chatgpt_pro_entry]
     )
 
     aliases = [e["model_name"] for e in raw_entries]

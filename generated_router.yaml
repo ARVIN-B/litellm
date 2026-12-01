@@ -10,8 +10,8 @@ router_settings:
     - groq-allam-2-7b-fast
     - or-google-gemma-4-26b-a4b-it:free
     - or-recursive-flint-v1.0:free
-    - or-nvidia-nemotron-3.5-super-vl:free
     - or-google-gemma-4-31b-it:free
+    - or-nvidia-nemotron-3.5-super-vl:free
     - or-nvidia-nemotron-3-ultra-550b-a55b:free
     - or-baidu-ernie-5.5-flash-preview:free
     - or-google-lyria-3-clip-preview
@@ -49,7 +49,6 @@ router_settings:
     - or-particle-ai-particle-1:free
     - or-recursive-flint-v1.0:free
   - gemini_models:
-    - gemini-3.6-flash
     - gemini-3.5-flash
     - gemini-3.5-flash-lite
     - gemini-3.1-flash-lite-preview
