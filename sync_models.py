@@ -7,6 +7,7 @@ from pathlib import Path
 import requests
 import yaml
 from dotenv import load_dotenv
+import json
 
 BASE_DIR = Path(__file__).resolve().parent
 MODELS_OUTPUT = BASE_DIR / "generated_models.yaml"
@@ -16,6 +17,8 @@ COMPOSE_FILE = BASE_DIR / "docker-compose.yml"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/models"
 GROQ_URL = "https://api.groq.com/openai/v1/models"
 GEMINI_MODELS_URL = "https://generativelanguage.googleapis.com/v1beta/models"
+CHATGPT_MODELS_URL = "https://chatgpt.com/backend-api/codex/models"
+CHATGPT_CLIENT_VERSION = "0.162.1"
 load_dotenv(BASE_DIR / ".env")
 
 # Groq's models-list API does not currently expose a reliable modality field.
@@ -39,19 +42,79 @@ GROQ_REASONING_MODELS = {
     # "openai/gpt-oss-120b",
 }
 
-GEMINI_MODEL = {
-    "model_name": "gemini-3.8-flash",
-    "litellm_params": {
-        "model": "gemini/gemini-3.8-flash",
-        "api_key": "os.environ/GEMINI_API_KEY",
-    },
-    "model_info": {"discoverable": True},
+# GEMINI_MODEL = {
+#     "model_name": "gemini-3.8-flash",
+#     "litellm_params": {
+#         "model": "gemini/gemini-3.8-flash",
+#         "api_key": "os.environ/GEMINI_API_KEY",
+#     },
+#     "model_info": {"discoverable": True},
+# }
+
+GPT_PRO_MODELS = {
+    "chatgpt-gpt-6-luna",
 }
 
-CHATGPT_MODELS = (
-    "gpt-6.1-sol",
-    "gpt-6-luna",
-)
+
+def fetch_chatgpt_models():
+    token_dir = Path(
+        os.getenv("CHATGPT_TOKEN_DIR", BASE_DIR / "chatgpt-auth")
+    )
+    auth_file = token_dir / "auth.json"
+
+    if not auth_file.exists():
+        raise RuntimeError(f"ChatGPT auth file not found: {auth_file}")
+
+    with auth_file.open(encoding="utf-8") as file:
+        auth = json.load(file)
+
+    access_token = auth.get("access_token")
+    account_id = auth.get("account_id")
+
+    if not access_token:
+        raise RuntimeError("ChatGPT access_token not found in auth.json")
+
+    headers = {
+        "Authorization": f"Bearer {access_token}",
+        "Accept": "application/json",
+    }
+
+    if account_id:
+        headers["ChatGPT-Account-ID"] = account_id
+
+    response = requests.get(
+        CHATGPT_MODELS_URL,
+        headers=headers,
+        params={"client_version": CHATGPT_CLIENT_VERSION},
+        timeout=30,
+    )
+    response.raise_for_status()
+
+    payload = response.json()
+    models = payload.get("models")
+
+    if not isinstance(models, list):
+        raise RuntimeError("Unexpected ChatGPT models API response")
+
+    result = []
+    seen = set()
+
+    for model in models:
+        model_id = model.get("slug") or model.get("id")
+
+        if not model_id or model_id in seen:
+            continue
+
+        if model.get("supported_in_api") is False:
+            continue
+
+        seen.add(model_id)
+        result.append(model)
+
+    if not result:
+        raise RuntimeError("No available ChatGPT models found")
+
+    return result
 
 
 def require_env(name):
@@ -332,8 +395,10 @@ def make_groq_entry(model, category=None, reasoning_effort=None):
     }
 
 
-def make_chatgpt_entry(model_id):
-    return {
+def make_chatgpt_entry(model):
+    model_id = model["slug"] if "slug" in model else model["id"]
+
+    entry = {
         "model_name": f"chatgpt-{model_id}",
         "litellm_params": {
             "model": f"chatgpt/{model_id}",
@@ -343,6 +408,14 @@ def make_chatgpt_entry(model_id):
             "mode": "responses",
         },
     }
+
+    if model.get("display_name"):
+        entry["model_info"]["display_name"] = model["display_name"]
+
+    if model.get("context_window"):
+        entry["model_info"]["max_input_tokens"] = model["context_window"]
+
+    return entry
 
 
 def dedupe(entries):
@@ -514,12 +587,18 @@ def main():
 
     gemini_entries = [make_gemini_entry(model) for model in gemini_raw]
 
-    chatgpt_entries = [make_chatgpt_entry(model) for model in CHATGPT_MODELS]
 
-    # if not gemini_entries:
-    #     raise RuntimeError(
-    #         "No eligible Gemini models found; existing generated files were kept."
-    #     )
+    print("Fetching ChatGPT models dynamically...")
+    chatgpt_raw = fetch_chatgpt_models()
+    chatgpt_entries = [
+        make_chatgpt_entry(model)
+        for model in chatgpt_raw
+    ]
+
+    print(f"ChatGPT models discovered: {len(chatgpt_entries)}")
+    for entry in chatgpt_entries:
+        print(f"  [GPT] {entry['model_name']}")
+    
 
     def alternate_providers(openrouter_entries, groq_entries):
         result = []
@@ -648,6 +727,8 @@ def main():
     print(f"Raw models: {len(raw_entries)}")
     print(f"AUTO groups: {len(auto_entries)}")
     print("=" * 52)
+
+    print(f"ChatGPT models: {len(chatgpt_entries)} (dynamically discovered)")
 
     if models_changed or router_changed:
         print(
