@@ -146,10 +146,7 @@ def sort_gemini_models(models):
     eligible = [
         model
         for model in models
-        if not any(
-            term in model["name"].lower()
-            for term in excluded
-        )
+        if not any(term in model["name"].lower() for term in excluded)
     ]
 
     return sorted(
@@ -512,7 +509,7 @@ def main():
         gemini_raw,
         gemini_key,
     )
-    
+
     gemini_raw = sort_gemini_models(gemini_raw)
 
     gemini_entries = [make_gemini_entry(model) for model in gemini_raw]
@@ -568,42 +565,63 @@ def main():
             "Generated aliases collided; refusing to replace existing configuration."
         )
 
+    FALLBACK_COOLDOWN_SECONDS = 60
+
     auto_entries = []
+    fallbacks = []
+
     for category, candidates in category_candidates.items():
+
         if not candidates:
             raise RuntimeError(
                 f"No candidates for {category}; existing files were kept."
             )
+
         auto_entries.append(
             {
                 "model_name": category,
                 "litellm_params": dict(candidates[0]["litellm_params"]),
-                "model_info": {"discoverable": True},
+                "model_info": {
+                    "discoverable": True,
+                    "allowed_fails": 0,
+                    "cooldown_time": FALLBACK_COOLDOWN_SECONDS,
+                },
             }
         )
 
-    generated_models = raw_entries + auto_entries
+        fallback_names = [candidate["model_name"] for candidate in candidates[1:]]
 
-    fallbacks = []
-
-    for category, candidates in category_candidates.items():
-        names = [candidate["model_name"] for candidate in candidates[1:]]
-
-        if not names:
+        if not fallback_names:
             print(f"WARNING: {category} has no fallback candidate.")
 
-        fallbacks.append({category: names})
+        fallbacks.append({category: fallback_names})
+
+    generated_models = raw_entries + auto_entries
+
+    all_aliases = [entry["model_name"] for entry in generated_models]
+
+    if len(all_aliases) != len(set(all_aliases)):
+        raise RuntimeError(
+            "Generated aliases collided; " "refusing to replace existing configuration."
+        )
+
+    max_fallbacks = max(
+        (len(names) for entry in fallbacks for names in entry.values()),
+        default=0,
+    )
 
     model_yaml = yaml.safe_dump(
-        {"model_list": generated_models}, sort_keys=False, allow_unicode=True
+        {"model_list": generated_models},
+        sort_keys=False,
+        allow_unicode=True,
     )
+
     router_yaml = yaml.safe_dump(
         {
             "router_settings": {
                 "fallbacks": fallbacks,
-                "num_retries": 1,
-                "allowed_fails": 1,
-                "cooldown_time": 60,
+                "num_retries": 0,
+                "max_fallbacks": max(1, max_fallbacks),
             }
         },
         sort_keys=False,
