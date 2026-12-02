@@ -1,4 +1,9 @@
-model_list: []
+model_list:
+  - model_name: "gpt-*"
+    litellm_params:
+      model: "chatgpt/gpt-*"
+    model_info:
+      mode: responses
 
 include:
   - /app/generated_models.yaml
