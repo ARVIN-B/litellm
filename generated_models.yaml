@@ -5,12 +5,6 @@ model_list:
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
   model_info:
     discoverable: true
-- model_name: or-particle-ai-particle-1:free
-  litellm_params:
-    model: openrouter/particle-ai/particle-1:free
-    api_key: os.environ/ARVIN_OPENROUTER_API_KEY
-  model_info:
-    discoverable: true
 - model_name: or-nvidia-nemotron-3-nano-omni-30b-a3b-reasoning:free
   litellm_params:
     model: openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
@@ -23,27 +17,27 @@ model_list:
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
   model_info:
     discoverable: true
-- model_name: or-google-gemma-4-26b-a4b-it:free
-  litellm_params:
-    model: openrouter/google/gemma-4-26b-a4b-it:free
-    api_key: os.environ/ARVIN_OPENROUTER_API_KEY
-  model_info:
-    discoverable: true
 - model_name: or-recursive-flint-v1.0:free
   litellm_params:
     model: openrouter/recursive/flint-v1.0:free
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
   model_info:
     discoverable: true
-- model_name: or-google-gemma-4-31b-it:free
+- model_name: or-google-gemma-4-26b-a4b-it:free
   litellm_params:
-    model: openrouter/google/gemma-4-31b-it:free
+    model: openrouter/google/gemma-4-26b-a4b-it:free
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
   model_info:
     discoverable: true
 - model_name: or-nvidia-nemotron-3.5-super-vl:free
   litellm_params:
     model: openrouter/nvidia/nemotron-3.5-super-vl:free
+    api_key: os.environ/ARVIN_OPENROUTER_API_KEY
+  model_info:
+    discoverable: true
+- model_name: or-google-gemma-4-31b-it:free
+  litellm_params:
+    model: openrouter/google/gemma-4-31b-it:free
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
   model_info:
     discoverable: true
@@ -68,6 +62,12 @@ model_list:
 - model_name: or-google-lyria-3-pro-preview
   litellm_params:
     model: openrouter/google/lyria-3-pro-preview
+    api_key: os.environ/ARVIN_OPENROUTER_API_KEY
+  model_info:
+    discoverable: true
+- model_name: or-scaledown-toolcall:free
+  litellm_params:
+    model: openrouter/scaledown/toolcall:free
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
   model_info:
     discoverable: true
@@ -106,6 +106,8 @@ model_list:
     model: groq/openai/gpt-oss-20b
     api_key: os.environ/ARVIN_GROQ_API_KEY
     reasoning_effort: low
+    timeout: 60
+    stream_timeout: 10
   model_info:
     discoverable: false
 - model_name: groq-qwen-qwen3.8-27b-fast
@@ -113,6 +115,8 @@ model_list:
     model: groq/qwen/qwen3.8-27b
     api_key: os.environ/ARVIN_GROQ_API_KEY
     reasoning_effort: low
+    timeout: 60
+    stream_timeout: 10
   model_info:
     discoverable: false
 - model_name: groq-openai-gpt-oss-120b-fast
@@ -120,12 +124,16 @@ model_list:
     model: groq/openai/gpt-oss-120b
     api_key: os.environ/ARVIN_GROQ_API_KEY
     reasoning_effort: low
+    timeout: 60
+    stream_timeout: 10
   model_info:
     discoverable: false
 - model_name: groq-allam-2-7b-fast
   litellm_params:
     model: groq/allam-2-7b
     api_key: os.environ/ARVIN_GROQ_API_KEY
+    timeout: 60
+    stream_timeout: 10
   model_info:
     discoverable: false
 - model_name: groq-openai-gpt-oss-120b-balanced
@@ -133,6 +141,8 @@ model_list:
     model: groq/openai/gpt-oss-120b
     api_key: os.environ/ARVIN_GROQ_API_KEY
     reasoning_effort: medium
+    timeout: 60
+    stream_timeout: 10
   model_info:
     discoverable: false
 - model_name: groq-qwen-qwen3.8-27b-balanced
@@ -140,6 +150,8 @@ model_list:
     model: groq/qwen/qwen3.8-27b
     api_key: os.environ/ARVIN_GROQ_API_KEY
     reasoning_effort: medium
+    timeout: 60
+    stream_timeout: 10
   model_info:
     discoverable: false
 - model_name: groq-openai-gpt-oss-20b-balanced
@@ -147,12 +159,16 @@ model_list:
     model: groq/openai/gpt-oss-20b
     api_key: os.environ/ARVIN_GROQ_API_KEY
     reasoning_effort: medium
+    timeout: 60
+    stream_timeout: 10
   model_info:
     discoverable: false
 - model_name: groq-allam-2-7b-balanced
   litellm_params:
     model: groq/allam-2-7b
     api_key: os.environ/ARVIN_GROQ_API_KEY
+    timeout: 60
+    stream_timeout: 10
   model_info:
     discoverable: false
 - model_name: groq-openai-gpt-oss-120b-reasoning
@@ -160,6 +176,8 @@ model_list:
     model: groq/openai/gpt-oss-120b
     api_key: os.environ/ARVIN_GROQ_API_KEY
     reasoning_effort: high
+    timeout: 60
+    stream_timeout: 10
   model_info:
     discoverable: false
 - model_name: groq-qwen-qwen3.8-27b-reasoning
@@ -167,6 +185,8 @@ model_list:
     model: groq/qwen/qwen3.8-27b
     api_key: os.environ/ARVIN_GROQ_API_KEY
     reasoning_effort: high
+    timeout: 60
+    stream_timeout: 10
   model_info:
     discoverable: false
 - model_name: groq-openai-gpt-oss-20b-reasoning
@@ -174,54 +194,48 @@ model_list:
     model: groq/openai/gpt-oss-20b
     api_key: os.environ/ARVIN_GROQ_API_KEY
     reasoning_effort: high
+    timeout: 60
+    stream_timeout: 10
   model_info:
     discoverable: false
 - model_name: groq-allam-2-7b-reasoning
   litellm_params:
     model: groq/allam-2-7b
     api_key: os.environ/ARVIN_GROQ_API_KEY
+    timeout: 60
+    stream_timeout: 10
   model_info:
     discoverable: false
-- model_name: gemini-3.6-flash
-  litellm_params:
-    model: gemini/gemini-3.6-flash
-    api_key: os.environ/GEMINI_API_KEY
-  model_info:
-    discoverable: true
-- model_name: gemini-3.5-flash
-  litellm_params:
-    model: gemini/gemini-3.5-flash
-    api_key: os.environ/GEMINI_API_KEY
-  model_info:
-    discoverable: true
 - model_name: gemini-3.5-flash-lite
   litellm_params:
     model: gemini/gemini-3.5-flash-lite
     api_key: os.environ/GEMINI_API_KEY
+    timeout: 60
+    stream_timeout: 10
   model_info:
     discoverable: true
 - model_name: gemini-3.1-flash-lite-preview
   litellm_params:
     model: gemini/gemini-3.1-flash-lite-preview
     api_key: os.environ/GEMINI_API_KEY
-  model_info:
-    discoverable: true
-- model_name: gemini-3.1-flash-lite
-  litellm_params:
-    model: gemini/gemini-3.1-flash-lite
-    api_key: os.environ/GEMINI_API_KEY
+    timeout: 60
+    stream_timeout: 10
   model_info:
     discoverable: true
 - model_name: gemini-3-flash-preview
   litellm_params:
     model: gemini/gemini-3-flash-preview
     api_key: os.environ/GEMINI_API_KEY
+    timeout: 60
+    stream_timeout: 10
   model_info:
     discoverable: true
 - model_name: gemini-flash-lite-latest
   litellm_params:
     model: gemini/gemini-flash-lite-latest
     api_key: os.environ/GEMINI_API_KEY
+    timeout: 60
+    stream_timeout: 10
   model_info:
     discoverable: true
 - model_name: chatgpt-gpt-6.1-terra
@@ -316,6 +330,8 @@ model_list:
   litellm_params:
     model: openrouter/liquid/lfm-3-1.7b:free
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
+    timeout: 60
+    stream_timeout: 10
   model_info:
     discoverable: true
     allowed_fails: 0
@@ -324,6 +340,8 @@ model_list:
   litellm_params:
     model: openrouter/liquid/lfm-3-1.7b:free
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
+    timeout: 60
+    stream_timeout: 10
   model_info:
     discoverable: true
     allowed_fails: 0
@@ -332,14 +350,18 @@ model_list:
   litellm_params:
     model: openrouter/nvidia/nemotron-3.5-super-vl:free
     api_key: os.environ/ARVIN_OPENROUTER_API_KEY
+    timeout: 60
+    stream_timeout: 10
   model_info:
     discoverable: true
     allowed_fails: 0
     cooldown_time: 60
 - model_name: gemini_models
   litellm_params:
-    model: gemini/gemini-3.6-flash
+    model: gemini/gemini-3.5-flash-lite
     api_key: os.environ/GEMINI_API_KEY
+    timeout: 60
+    stream_timeout: 10
   model_info:
     discoverable: true
     allowed_fails: 0

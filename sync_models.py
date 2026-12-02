@@ -42,24 +42,17 @@ GROQ_REASONING_MODELS = {
     # "openai/gpt-oss-120b",
 }
 
-# GEMINI_MODEL = {
-#     "model_name": "gemini-3.8-flash",
-#     "litellm_params": {
-#         "model": "gemini/gemini-3.8-flash",
-#         "api_key": "os.environ/GEMINI_API_KEY",
-#     },
-#     "model_info": {"discoverable": True},
-# }
 
 GPT_PRO_MODELS = {
     "chatgpt-gpt-6-luna",
 }
 
+MODEL_TIMEOUT = 60
+MODEL_STREAM_TIMEOUT = 10
+
 
 def fetch_chatgpt_models():
-    token_dir = Path(
-        os.getenv("CHATGPT_TOKEN_DIR", BASE_DIR / "chatgpt-auth")
-    )
+    token_dir = Path(os.getenv("CHATGPT_TOKEN_DIR", BASE_DIR / "chatgpt-auth"))
     auth_file = token_dir / "auth.json"
 
     if not auth_file.exists():
@@ -587,29 +580,11 @@ def main():
 
     gemini_entries = [make_gemini_entry(model) for model in gemini_raw]
 
-
     print("Fetching ChatGPT models dynamically...")
     chatgpt_raw = fetch_chatgpt_models()
-    chatgpt_entries = [
-        make_chatgpt_entry(model)
-        for model in chatgpt_raw
-    ]
+    chatgpt_entries = [make_chatgpt_entry(model) for model in chatgpt_raw]
 
-
-
-
-
-
-
-
-
-
-
-
-    chatgpt_models_by_name = {
-        entry["model_name"]: entry
-        for entry in chatgpt_entries
-    }
+    chatgpt_models_by_name = {entry["model_name"]: entry for entry in chatgpt_entries}
 
     if len(GPT_PRO_MODELS) != 1:
         raise RuntimeError("GPT_PRO_MODELS must contain exactly one model.")
@@ -629,18 +604,9 @@ def main():
         "model_info": dict(selected_entry.get("model_info", {})),
     }
 
-
-
-
-
-
-
-
-
     print(f"ChatGPT models discovered: {len(chatgpt_entries)}")
     for entry in chatgpt_entries:
         print(f"  [GPT] {entry['model_name']}")
-    
 
     def alternate_providers(openrouter_entries, groq_entries):
         result = []
@@ -686,6 +652,27 @@ def main():
         raise RuntimeError(
             "Generated aliases collided; refusing to replace existing configuration."
         )
+
+    def apply_model_timeouts(entries):
+        for entry in entries:
+            params = entry.get("litellm_params", {})
+            params["timeout"] = MODEL_TIMEOUT
+            params["stream_timeout"] = MODEL_STREAM_TIMEOUT
+
+        return entries
+
+    all_model_groups = [
+        or_latency_entries,
+        groq_fast_entries,
+        or_balanced_entries,
+        groq_balanced_entries,
+        or_reasoning_entries,
+        groq_reasoning_entries,
+        gemini_entries,
+    ]
+
+    for group in all_model_groups:
+        apply_model_timeouts(group)
 
     FALLBACK_COOLDOWN_SECONDS = 60
 
