@@ -45,9 +45,10 @@ GROQ_REASONING_MODELS = {
 
 GPT_PRO_MODELS = {
     "chatgpt-gpt-6-luna",
+    # "chatgpt-gpt-6.1-terra",
 }
 
-MODEL_TIMEOUT = 60
+MODEL_TIMEOUT = 12
 MODEL_STREAM_TIMEOUT = 10
 
 
@@ -634,7 +635,7 @@ def main():
     }
 
     if gemini_entries:
-        category_candidates["gemini_models"] = gemini_entries
+        category_candidates["gemini_pro"] = gemini_entries
 
     raw_entries = (
         [make_openrouter_entry(m) for m in or_models]

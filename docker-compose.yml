@@ -13,6 +13,10 @@ services:
       - "100.99.149.108:4000:4000"
     environment:
       CHATGPT_TOKEN_DIR: /app/chatgpt-auth
+      # Account switch: original account
+      CHATGPT_AUTH_FILE: auth.json
+      # Account switch: Ahmad account
+      # CHATGPT_AUTH_FILE: athu-ahmad-acc.json
 
     volumes:
       - ./config.yaml:/app/config.yaml:ro
