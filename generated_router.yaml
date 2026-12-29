@@ -2,63 +2,67 @@ router_settings:
   fallbacks:
   - AUTO-Fast:
     - groq-openai-gpt-oss-20b-fast
-    - or-nvidia-nemotron-3.5-lightning:free
-    - groq-qwen-qwen3.8-27b-fast
-    - or-nvidia-nemotron-3.5-super-vl:free
-    - groq-openai-gpt-oss-120b-fast
-    - or-google-gemma-4-26b-a4b-it:free
-    - groq-allam-2-7b-fast
     - or-nvidia-nemotron-3-nano-omni-30b-a3b-reasoning:free
-    - or-google-gemma-4-31b-it:free
-    - or-nvidia-nemotron-3-ultra-550b-a55b:free
+    - groq-qwen-qwen3.8-27b-fast
+    - or-nvidia-nemotron-3.5-lightning:free
+    - groq-openai-gpt-oss-120b-fast
+    - or-prime-intellect-intellect-4:free
+    - groq-allam-2-7b-fast
+    - or-particle-ai-particle-1:free
+    - or-nvidia-nemotron-3.5-super-vl:free
     - or--recursive-flint-latest:free
     - or-recursive-flint-v1.1:free
+    - or-google-gemma-4-26b-a4b-it:free
+    - or-google-gemma-4-31b-it:free
     - or-google-lyria-3-clip-preview
-    - or-meta-muse-ember-1.1:free
-    - or-scaledown-toolcall:free
+    - or--z-ai-glm-latest:free
+    - or-z-ai-glm-5.3:free
     - or-google-lyria-3-pro-preview
+    - or-google-lyria-4
+    - or-scaledown-toolcall:free
+    - or-nvidia-nemotron-3-ultra-550b-a55b:free
     - or-openrouter-free
   - AUTO-Balanced:
     - groq-openai-gpt-oss-120b-balanced
-    - or-nvidia-nemotron-3.5-super-vl:free
+    - or-liquid-lfm-3-1.7b:free
     - groq-qwen-qwen3.8-27b-balanced
-    - or-nvidia-nemotron-3.5-lightning:free
+    - or--z-ai-glm-latest:free
     - groq-openai-gpt-oss-20b-balanced
-    - or-meta-muse-ember-1.1:free
+    - or--recursive-flint-latest:free
     - groq-allam-2-7b-balanced
-    - or-nvidia-nemotron-3-ultra-550b-a55b:free
+    - or-prime-intellect-intellect-4:free
+    - or-nvidia-nemotron-3.5-lightning:free
     - or-google-gemma-4-26b-a4b-it:free
     - or-google-gemma-4-31b-it:free
-    - or--recursive-flint-latest:free
-    - or-google-lyria-3-pro-preview
-    - or-google-lyria-3-clip-preview
+    - or-google-lyria-4
     - or-nvidia-nemotron-3-nano-omni-30b-a3b-reasoning:free
-    - or-scaledown-toolcall:free
+    - or-google-lyria-3-clip-preview
+    - or-google-lyria-3-pro-preview
+    - or-particle-ai-particle-1:free
+    - or-nvidia-nemotron-3-ultra-550b-a55b:free
     - or-recursive-flint-v1.1:free
+    - or-z-ai-glm-5.3:free
     - or-openrouter-free
+    - or-scaledown-toolcall:free
   - AUTO-Reasoning:
     - groq-openai-gpt-oss-120b-reasoning
-    - or-nvidia-nemotron-3-ultra-550b-a55b:free
-    - groq-qwen-qwen3.8-27b-reasoning
-    - or-liquid-lfm-3-1.7b:free
-    - groq-openai-gpt-oss-20b-reasoning
-    - or-nvidia-nemotron-3.5-lightning:free
-    - groq-allam-2-7b-reasoning
     - or-google-gemma-4-26b-a4b-it:free
+    - groq-qwen-qwen3.8-27b-reasoning
     - or-google-gemma-4-31b-it:free
-    - or-meta-muse-ember-1.1:free
+    - groq-openai-gpt-oss-20b-reasoning
+    - or-liquid-lfm-3-1.7b:free
+    - groq-allam-2-7b-reasoning
     - or-nvidia-nemotron-3-nano-omni-30b-a3b-reasoning:free
+    - or-nvidia-nemotron-3-ultra-550b-a55b:free
+    - or-nvidia-nemotron-3.5-lightning:free
+    - or-particle-ai-particle-1:free
+    - or-prime-intellect-intellect-4:free
     - or-recursive-flint-v1.1:free
+    - or-z-ai-glm-5.3:free
   - gemini_pro:
-    - gemini-3.8-flash
-    - gemini-3.7-flash
-    - gemini-3.6-flash
-    - gemini-3.5-flash
     - gemini-3.5-flash-lite
     - gemini-3.1-flash-lite-preview
-    - gemini-3.1-flash-lite
     - gemini-3-flash-preview
-    - gemini-flash-latest
     - gemini-flash-lite-latest
   num_retries: 0
-  max_fallbacks: 17
+  max_fallbacks: 21

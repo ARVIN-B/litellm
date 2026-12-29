@@ -146,3 +146,5 @@ backups/
 *.backup-*
 *.bak
 *.old
+# Private ChatGPT authentication files
+/chatgpt-auth/*.json
